@@ -397,6 +397,7 @@ class ReviewerFragment :
         val showHardAndEasyButtons = !Prefs.hideHardAndEasyButtons
         val buttonsHeightPercentage = Prefs.newStudyScreenAnswerButtonSize
         val useThemeColors = Prefs.answerButtonsUseThemeColors
+        val twoButtonBar = Prefs.forkTwoButtonBar
         binding.answerArea.setContent {
             AnkiDroidTheme {
                 val isAnswerShown by viewModel.showingAnswer.collectAsStateWithLifecycle()
@@ -409,6 +410,7 @@ class ReviewerFragment :
                     showHardAndEasyButtons = showHardAndEasyButtons,
                     buttonsHeightPercentage = buttonsHeightPercentage,
                     useThemeColors = useThemeColors,
+                    twoButtonBar = twoButtonBar,
                 )
             }
         }

@@ -21,7 +21,7 @@
             android:title="@string/language"
             app:useSimpleSummaryProvider="true"/>
         <ListPreference
-            android:defaultValue="2"
+            android:defaultValue="1"
             android:entries="@array/error_reporting_choice_labels"
             android:entryValues="@array/error_reporting_choice_values"
             android:key="@string/error_reporting_mode_key"

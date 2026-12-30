@@ -90,6 +90,9 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.pref_allow_dangerous_js_api, // allow_dangerous_js_api
             // Security-sensitive settings (GHSL-2026-085)
             R.string.pref_allow_card_external_launch_key, // allowCardExternalLaunch
+            // Fork settings
+            R.string.fork_card_font_key, // forkCardFont
+            R.string.fork_two_button_bar_key, // forkTwoButtonBar
         ).toStringResourceSet()
 
     @Test

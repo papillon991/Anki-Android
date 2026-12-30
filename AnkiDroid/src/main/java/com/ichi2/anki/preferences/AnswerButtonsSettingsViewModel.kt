@@ -20,6 +20,8 @@ data class AnswerButtonsSettingsState(
     val hideHardAndEasyButtons: Boolean,
     val useThemeColors: Boolean,
     val buttonSize: Int,
+    /** Fork: Again | Good | Again in the preview */
+    val twoButtonBar: Boolean = false,
 )
 
 class AnswerButtonsSettingsViewModel(

@@ -394,6 +394,7 @@ open class PrefsRepository protected constructor(
     val keepScreenOn by booleanPref(R.string.keep_screen_on_preference, defaultValue = false)
     var hideHardAndEasyButtons by booleanPref(R.string.hide_hard_and_easy_key, defaultValue = false)
     var answerButtonsUseThemeColors by booleanPref(R.string.answer_buttons_theme_colors_key, defaultValue = false)
+    val forkTwoButtonBar by booleanPref(R.string.fork_two_button_bar_key, defaultValue = true)
 
     @set:VisibleForTesting
     var doubleTapInterval by intPref(R.string.double_tap_timeout_pref_key, defaultValue = 200)

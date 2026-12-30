@@ -32,8 +32,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.R
 import com.ichi2.compose.theme.ankiColors
@@ -51,15 +53,19 @@ fun AnswerArea(
     showHardAndEasyButtons: Boolean = true,
     buttonsHeightPercentage: Int = 100,
     useThemeColors: Boolean = false,
+    /** Fork: Again | Good | Again, twice as tall, with Hard and Easy hidden */
+    twoButtonBar: Boolean = false,
 ) {
     val colors = MaterialTheme.ankiColors
+    val heightPercentage = if (twoButtonBar) buttonsHeightPercentage * 2 else buttonsHeightPercentage
+    val fontSize = if (twoButtonBar) FORK_BAR_TEXT_SIZE else TextUnit.Unspecified
     val colorScheme = MaterialTheme.colorScheme
 
     fun background(default: Color) = if (useThemeColors) colorScheme.primaryContainer else default
 
     fun content(default: Color) = if (useThemeColors) colorScheme.onPrimaryContainer else default
     Box(
-        modifier = modifier.fillMaxWidth().relativeHeight(buttonsHeightPercentage),
+        modifier = modifier.fillMaxWidth().relativeHeight(heightPercentage),
         propagateMinConstraints = true,
     ) {
         Row(
@@ -75,8 +81,19 @@ fun AnswerArea(
                 textColor = content(colors.onAgainButton),
                 backgroundColor = background(colors.againButton),
                 onClick = { onRatingClicked(Rating.AGAIN) },
+                fontSize = fontSize,
             )
-            if (showHardAndEasyButtons) {
+            // Fork: Again | Good | Hard | Easy
+            RatingButton(
+                easeName = CommonR.string.ease_button_good,
+                nextTime = nextTimes?.good,
+                textColor = content(colors.onGoodButton),
+                backgroundColor = background(colors.goodButton),
+                onClick = { onRatingClicked(Rating.GOOD) },
+                weight = if (twoButtonBar) 2f else 1f,
+                fontSize = fontSize,
+            )
+            if (showHardAndEasyButtons && !twoButtonBar) {
                 RatingButton(
                     easeName = CommonR.string.ease_button_hard,
                     nextTime = nextTimes?.hard,
@@ -85,20 +102,23 @@ fun AnswerArea(
                     onClick = { onRatingClicked(Rating.HARD) },
                 )
             }
-            RatingButton(
-                easeName = CommonR.string.ease_button_good,
-                nextTime = nextTimes?.good,
-                textColor = content(colors.onGoodButton),
-                backgroundColor = background(colors.goodButton),
-                onClick = { onRatingClicked(Rating.GOOD) },
-            )
-            if (showHardAndEasyButtons) {
+            if (showHardAndEasyButtons && !twoButtonBar) {
                 RatingButton(
                     easeName = CommonR.string.ease_button_easy,
                     nextTime = nextTimes?.easy,
                     textColor = content(colors.onEasyButton),
                     backgroundColor = background(colors.easyButton),
                     onClick = { onRatingClicked(Rating.EASY) },
+                )
+            }
+            if (twoButtonBar) {
+                RatingButton(
+                    easeName = CommonR.string.ease_button_again,
+                    nextTime = nextTimes?.again,
+                    textColor = content(colors.onAgainButton),
+                    backgroundColor = background(colors.againButton),
+                    onClick = { onRatingClicked(Rating.AGAIN) },
+                    fontSize = fontSize,
                 )
             }
         }
@@ -108,6 +128,7 @@ fun AnswerArea(
             backgroundColor = background(colors.showAnswerButton),
             onClick = onShowAnswerClicked,
             modifier = Modifier.matchParentSize().invisibleIf(isAnswerShown),
+            fontSize = fontSize,
         )
     }
 }
@@ -119,6 +140,8 @@ private fun RowScope.RatingButton(
     textColor: Color,
     backgroundColor: Color,
     onClick: () -> Unit,
+    weight: Float = 1f,
+    fontSize: TextUnit = TextUnit.Unspecified,
 ) {
     val name = stringResource(easeName)
     val text =
@@ -136,7 +159,8 @@ private fun RowScope.RatingButton(
         textColor = textColor,
         backgroundColor = backgroundColor,
         onClick = onClick,
-        modifier = Modifier.weight(1f).fillMaxHeight(),
+        modifier = Modifier.weight(weight).fillMaxHeight(),
+        fontSize = fontSize,
     )
 }
 
@@ -147,6 +171,7 @@ private fun AnswerButton(
     backgroundColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    fontSize: TextUnit = TextUnit.Unspecified,
 ) {
     val elevation = MaterialTheme.ankiDimensions.studyScreenElevation
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
@@ -159,10 +184,13 @@ private fun AnswerButton(
             border = MaterialTheme.widgetBorder,
             contentPadding = PaddingValues(0.dp),
         ) {
-            Text(text, textAlign = TextAlign.Center)
+            Text(text, textAlign = TextAlign.Center, fontSize = fontSize)
         }
     }
 }
+
+/** Fork: label size of the two-button answer bar */
+private val FORK_BAR_TEXT_SIZE = 18.sp
 
 private fun Modifier.relativeHeight(percentage: Int): Modifier {
     if (percentage <= 100) return this

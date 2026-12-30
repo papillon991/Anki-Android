@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ichi2.anki.CollectionManager.TR
+import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.showException
 import com.ichi2.anki.utils.ext.collectInViewLifecycle
 import com.ichi2.compose.theme.AnkiDroidTheme
@@ -33,7 +34,7 @@ class AnswerButtonsSettingsFragment : Fragment() {
                 AnkiDroidTheme {
                     val state by viewModel.uiState.collectAsStateWithLifecycle()
                     AnswerButtonsSettingsScreen(
-                        state = state,
+                        state = state.copy(twoButtonBar = Prefs.forkTwoButtonBar),
                         showNextTimesTitle = showNextTimesTitle,
                         onShowAnswerButtonsChange = viewModel::setShowAnswerButtons,
                         onShowNextTimesChange = viewModel::setShowNextTimes,

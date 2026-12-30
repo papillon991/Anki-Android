@@ -205,6 +205,7 @@ private fun AnswerAreaPreview(state: AnswerButtonsSettingsState) {
             onShowAnswerClicked = {},
             buttonsHeightPercentage = MAX_BUTTON_SIZE,
             modifier = Modifier.clearAndSetSemantics {}.measureOnly(),
+            twoButtonBar = state.twoButtonBar,
         )
         AnimatedVisibility(
             visible = state.showAnswerButtons,
@@ -219,6 +220,7 @@ private fun AnswerAreaPreview(state: AnswerButtonsSettingsState) {
                 showHardAndEasyButtons = !state.hideHardAndEasyButtons,
                 buttonsHeightPercentage = state.buttonSize,
                 useThemeColors = state.useThemeColors,
+                twoButtonBar = state.twoButtonBar,
             )
         }
         AnimatedVisibility(

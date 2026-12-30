@@ -179,7 +179,16 @@ android {
     signingConfigs {
         create("release") {
             val keystorePath = System.getenv("KEYSTOREPATH")
-            if (keystorePath != null && !keystorePath.trim().isEmpty()) {
+            // fork: sign with the fork key when FORK_STORE_FILE/FORK_STORE_PASSWORD are given
+            // (~/.gradle/gradle.properties locally, Secrets in CI)
+            val forkPassword = project.findProperty("FORK_STORE_PASSWORD")?.toString()
+            val forkStoreFile = project.findProperty("FORK_STORE_FILE")?.toString()
+            if (!forkPassword.isNullOrEmpty() && forkStoreFile != null) {
+                storeFile = file(forkStoreFile)
+                storePassword = forkPassword
+                keyAlias = "fork"
+                keyPassword = forkPassword
+            } else if (keystorePath != null && !keystorePath.trim().isEmpty()) {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("KEYSTOREPWD")?.takeIf { it.isNotEmpty() } ?: System.getenv("KSTOREPWD")
                 keyAlias = System.getenv("KEYALIAS")

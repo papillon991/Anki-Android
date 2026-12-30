@@ -61,6 +61,21 @@ class ViewerResourceHandlerTest : RobolectricTest() {
             .bufferedReader()
             .use { it.readText() }
 
+    @Test
+    fun `fork font asset is served`() {
+        val response = ViewerResourceHandler(targetContext).shouldInterceptRequest(request("/_fork_fonts/Lora.woff2"))
+
+        assertEquals("font/woff2", assertNotNull(response).mimeType)
+        assertEquals("wOF2", String(response.data.readNBytes(4)))
+    }
+
+    @Test
+    fun `fork font path cannot escape the font folder`() {
+        val response = ViewerResourceHandler(targetContext).shouldInterceptRequest(request("/_fork_fonts/../flashcard.css"))
+
+        assertNull(response)
+    }
+
     private fun request(path: String): WebResourceRequest =
         mock {
             on { url } doReturn "${PostRequestBridge.BASE_URL.removeSuffix("/")}$path".toUri()
